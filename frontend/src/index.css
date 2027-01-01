@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  --color-soc-bg: #0b1220;
+  --color-soc-panel: #111a2e;
+  --color-soc-panel2: #16223c;
+  --color-soc-border: #243354;
+  --color-soc-text: #e6edf7;
+  --color-soc-muted: #93a4c3;
+  --color-soc-accent: #38bdf8;
+}
+
+body {
+  background: var(--color-soc-bg);
+  color: var(--color-soc-text);
+  font-family: Inter, ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-soc-accent);
+  outline-offset: 2px;
+}
+
+input, select, textarea {
+  color-scheme: dark;
+}

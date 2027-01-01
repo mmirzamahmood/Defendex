@@ -1,0 +1,25 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+*.suo
+TestResults/
+# Node
+node_modules/
+frontend/dist/
+# Local data / secrets
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+# IDE / OS
+.vs/
+.vscode/
+.idea/
+.DS_Store
+# Logs
+*.log
+logs/

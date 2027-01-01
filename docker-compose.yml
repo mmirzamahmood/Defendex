@@ -1,0 +1,37 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5080
+      Database__Provider: ${DEFENDEX_DB_PROVIDER:-Sqlite}
+      ConnectionStrings__Default: ${DEFENDEX_CONNECTION_STRING:-Data Source=/data/defendex-demo.db}
+      Demo__Seed: ${DEFENDEX_DEMO_SEED:-true}
+      Cors__Origins__0: http://localhost:5173
+      Wazuh__Enabled: ${WAZUH_ENABLED:-false}
+      Wazuh__IndexerUrl: ${WAZUH_INDEXER_URL:-}
+      Wazuh__IndexerUsername: ${WAZUH_INDEXER_USERNAME:-}
+      Wazuh__IndexerPassword: ${WAZUH_INDEXER_PASSWORD:-}
+      Wazuh__ManagerUrl: ${WAZUH_MANAGER_URL:-}
+      Wazuh__ManagerUsername: ${WAZUH_MANAGER_USERNAME:-}
+      Wazuh__ManagerPassword: ${WAZUH_MANAGER_PASSWORD:-}
+    ports:
+      - "5080:5080"
+    volumes:
+      - defendex-data:/data
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.web
+      args:
+        VITE_API_BASE_URL: http://localhost:5080
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  defendex-data:

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Defendex.Api/Defendex.Api.csproj" />
+    <Project Path="src/Defendex.Application/Defendex.Application.csproj" />
+    <Project Path="src/Defendex.Domain/Defendex.Domain.csproj" />
+    <Project Path="src/Defendex.Infrastructure/Defendex.Infrastructure.csproj" />
+    <Project Path="src/Defendex.Worker/Defendex.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Defendex.Domain.Tests/Defendex.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
